@@ -169,31 +169,52 @@
         { v: 'full', label: 'Taillée', txt: 'barbe taillée avec contours', hint: 'Longueur égalisée, volume maîtrisé et contours nets.' }
       ]
     };
-    const DEF = { height: 'mid', finish: 'skin', top: 'mid', beard: 'none' };
-    let state = Object.assign({}, DEF);
-    try { const saved = JSON.parse(localStorage.getItem('ms-coupe') || 'null'); if (saved) Object.keys(DEF).forEach((k) => { if (OPTS[k].some((o) => o.v === saved[k])) state[k] = saved[k]; }); } catch (e) { /* stockage indisponible */ }
+    // Options en plus (choix multiples) — spécialités confirmées par le salon
+    const EXTRAS = [
+      { v: 'contours', label: 'Contours au rasoir', txt: 'contours au rasoir', hint: 'Front, tempes et nuque finis à la lame.' },
+      { v: 'towel', label: 'Serviette chaude', txt: 'rasage à la serviette chaude', hint: 'La serviette chaude prépare la peau avant le rasoir.' },
+      { v: 'color', label: 'Coloration', txt: 'coloration', hint: 'Couleur, mèches ou décoloration.' }
+    ];
+    const state = { height: 'mid', finish: 'skin', top: 'mid', beard: 'none', extras: [] };
+    try {
+      const saved = JSON.parse(localStorage.getItem('ms-coupe') || 'null');
+      if (saved) {
+        Object.keys(OPTS).forEach((k) => { if (OPTS[k].some((o) => o.v === saved[k])) state[k] = saved[k]; });
+        if (Array.isArray(saved.extras)) state.extras = EXTRAS.map((x) => x.v).filter((v) => saved.extras.includes(v));
+      }
+    } catch (e) { /* stockage indisponible */ }
 
-    // Construit les puces (vrais boutons radio, accessibles au clavier)
+    // Construit les puces (vrais boutons radio / cases à cocher, accessibles au clavier)
     Object.keys(OPTS).forEach((g) => {
       $(`[data-group="${g}"]`, form).innerHTML = OPTS[g].map((o) =>
         `<label class="opt"><input type="radio" name="${g}" value="${o.v}"${state[g] === o.v ? ' checked' : ''}><span>${esc(o.label)}</span></label>`).join('');
     });
+    $('[data-group="extras"]', form).innerHTML = EXTRAS.map((x) =>
+      `<label class="opt"><input type="checkbox" name="extras" value="${x.v}"${state.extras.includes(x.v) ? ' checked' : ''}><span>${esc(x.label)}</span></label>`).join('');
 
     const pick = (g) => OPTS[g].find((o) => o.v === state[g]);
+    const has = (v) => (state.extras.includes(v) ? 1 : 0);
     const svg = $('#board svg');
     const el = {
       grad: $('#fadeGrad', svg), end: $('#fadeEnd', svg), vol: $('#hairVol', svg), line: $('#fadeLine', svg), tag1: $('#fadeTag1', svg), tag2: $('#fadeTag2', svg),
-      full: $('#beardFull', svg), mous: $('#beardMous', svg), lines: $('#beardLines', svg)
+      full: $('#beardFull', svg), mous: $('#beardMous', svg), lines: $('#beardLines', svg),
+      color: $('#hairColor', svg), contour: $('#xContour', svg), steam: $('#xSteam', svg)
     };
-    const cur = { y: pick('height').y, o: pick('finish').o, s: pick('top').s, bf: 0, bl: 0 };
+    const cur = { y: pick('height').y, o: pick('finish').o, s: pick('top').s, bf: 0, bl: 0, xc: 0, xt: 0, xk: 0 };
     const target = () => ({
       y: pick('height').y, o: pick('finish').o, s: pick('top').s,
-      bf: state.beard === 'full' ? 1 : 0, bl: state.beard === 'none' ? 0 : 1
+      bf: state.beard === 'full' ? 1 : 0, bl: state.beard === 'none' ? 0 : 1,
+      xc: has('contours'), xt: has('towel'), xk: has('color')
     });
     const render = () => {
       el.grad.setAttribute('y1', cur.y.toFixed(2));
       el.end.setAttribute('stop-opacity', cur.o.toFixed(3));
-      el.vol.setAttribute('transform', `translate(220 330) scale(${(1 + (cur.s - 1) * 0.35).toFixed(4)} ${cur.s.toFixed(4)}) translate(-220 -330)`);
+      const volT = `translate(220 330) scale(${(1 + (cur.s - 1) * 0.35).toFixed(4)} ${cur.s.toFixed(4)}) translate(-220 -330)`;
+      el.vol.setAttribute('transform', volT);
+      el.color.setAttribute('transform', volT);
+      el.color.setAttribute('opacity', (cur.xk * 0.42).toFixed(3));
+      el.contour.setAttribute('opacity', cur.xc.toFixed(3));
+      el.steam.setAttribute('opacity', (cur.xt * 0.75).toFixed(3));
       el.line.setAttribute('transform', `translate(0 ${cur.y.toFixed(2)})`);
       el.full.setAttribute('opacity', (cur.bf * 0.92).toFixed(3));
       el.mous.setAttribute('opacity', (cur.bf * 0.92).toFixed(3));
@@ -201,10 +222,21 @@
     };
     const sentence = () => {
       const h = pick('height'), f = pick('finish'), t = pick('top'), b = pick('beard');
-      return `${h.txt} ${f.txt}, ${t.txt}, ${b.txt}.`;
+      const xs = EXTRAS.filter((x) => state.extras.includes(x.v)).map((x) => x.txt);
+      const more = xs.length ? ` En plus : ${xs.length > 1 ? xs.slice(0, -1).join(', ') + ' et ' + xs[xs.length - 1] : xs[0]}.` : '';
+      return `${h.txt} ${f.txt}, ${t.txt}, ${b.txt}.${more}`;
     };
     const update = (animate) => {
       Object.keys(OPTS).forEach((g) => { $(`[data-hint="${g}"]`, form).textContent = pick(g).hint; });
+      const chosen = EXTRAS.filter((x) => state.extras.includes(x.v));
+      $('[data-hint="extras"]', form).textContent = chosen.length ? chosen.map((x) => x.hint).join(' ') : 'Facultatif : ajoute une prestation à ta coupe.';
+      let ty = 34;
+      EXTRAS.forEach((x) => {
+        const tag = $(`#xTag-${x.v}`, svg);
+        const on = state.extras.includes(x.v);
+        tag.setAttribute('opacity', on ? '1' : '0');
+        if (on) { tag.setAttribute('y', String(ty)); ty += 14; }
+      });
       const text = sentence();
       $('.js-req').textContent = text;
       $('.js-desc').textContent = text;
@@ -219,8 +251,12 @@
       try { localStorage.setItem('ms-coupe', JSON.stringify(state)); } catch (e) { /* stockage indisponible */ }
     };
     form.addEventListener('change', (e) => {
-      if (!e.target.name || !OPTS[e.target.name]) return;
-      state[e.target.name] = e.target.value;
+      if (e.target.name === 'extras') {
+        state.extras = $$('input[name="extras"]:checked', form).map((i) => i.value);
+        if (e.target.value === 'towel' && e.target.checked && window.gsap && !reduce) window.gsap.fromTo(el.steam, { y: 14 }, { y: 0, duration: 1.2, ease: 'expo.out' });
+      } else if (e.target.name && OPTS[e.target.name]) {
+        state[e.target.name] = e.target.value;
+      } else return;
       update(true);
       $('.js-status').classList.remove('ok');
     });

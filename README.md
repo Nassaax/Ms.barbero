@@ -50,6 +50,9 @@ assets/favicon.svg, apple-touch-icon.png
 sur une fiche technique dessinée en SVG qui s'anime en direct. Il obtient une demande claire à copier
 et à montrer au barbier. Pas de malentendu, pas de mauvaise surprise.
 - Les options et leurs explications sont dans `assets/js/main.js` (bloc `2b. GUIDE DE COUPE`, objet `OPTS`).
+- Étape 05 « Options en plus » (choix multiples, objet `EXTRAS`) : contours au rasoir, rasage à la serviette chaude,
+  coloration. Ce sont les spécialités confirmées par le salon (29/11/2026). Elles figurent aussi dans la liste des
+  prestations (06 à 08) ; leurs prix se règlent dans `config.js` (`contours`, `rasage`, `coloration`).
 - Le dernier choix est mémorisé dans le navigateur du visiteur.
 - **À valider avec le client :** les termes utilisés (bas / moyen / haut / taper, à la peau / très court / court)
   et les explications. Il peut vouloir ajouter ses propres options (ex. dessins, contours au rasoir).

@@ -212,6 +212,21 @@
         <span class="d">Une coupe soignée pour les plus jeunes, dans la bonne humeur.</span>
         <span class="p"><span class="amount"></span><span class="arr"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
       </a></li>
+      <li class="svc" data-svc="contours"><a class="js-book" href="#" data-cursor>
+        <span class="n">06</span><h3>Contours au rasoir</h3>
+        <span class="d">Front, tempes et nuque finis à la lame, pour un tracé net qui tient.</span>
+        <span class="p"><span class="amount"></span><span class="arr"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+      </a></li>
+      <li class="svc" data-svc="rasage"><a class="js-book" href="#" data-cursor>
+        <span class="n">07</span><h3>Rasage serviette chaude</h3>
+        <span class="d">La serviette chaude prépare la peau, puis le rasoir fait le reste. Un vrai moment de détente.</span>
+        <span class="p"><span class="amount"></span><span class="arr"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+      </a></li>
+      <li class="svc" data-svc="coloration"><a class="js-book" href="#" data-cursor>
+        <span class="n">08</span><h3>Coloration</h3>
+        <span class="d">Couleur, mèches ou décoloration, pour changer de look ou raviver ta teinte.</span>
+        <span class="p"><span class="amount"></span><span class="arr"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+      </a></li>
     </ul>
     <p class="services-note">Tarifs et disponibilités à jour sur la page de réservation.</p>
   </section>
@@ -255,6 +270,7 @@
           <g class="b-hair" clip-path="url(#clipZone)">
             <g clip-path="url(#clipTop)">
               <path id="hairVol" transform="translate(220 330) scale(1.03 1.09) translate(-220 -330)" d="M152 470C150 440 150 410 146 388C128 372 112 340 106 300C98 240 108 180 140 140C168 108 212 96 250 106C286 116 306 146 308 182C309 196 306 206 304 214C312 226 322 244 330 258C333 264 328 270 318 272L306 274C309 282 311 288 312 294C307 297 304 299 305 303C309 307 310 312 306 318C303 330 302 342 296 350C280 360 262 362 250 366C248 392 250 430 254 470Z" fill="#0a0a0a"/>
+              <path id="hairColor" transform="translate(220 330) scale(1.03 1.09) translate(-220 -330)" d="M152 470C150 440 150 410 146 388C128 372 112 340 106 300C98 240 108 180 140 140C168 108 212 96 250 106C286 116 306 146 308 182C309 196 306 206 304 214C312 226 322 244 330 258C333 264 328 270 318 272L306 274C309 282 311 288 312 294C307 297 304 299 305 303C309 307 310 312 306 318C303 330 302 342 296 350C280 360 262 362 250 366C248 392 250 430 254 470Z" fill="#f2f1ed" opacity="0"/>
             </g>
             <g clip-path="url(#clipHead)">
               <rect width="420" height="480" fill="url(#fadeGrad)"/>
@@ -267,6 +283,15 @@
             <path id="beardMous" d="M306 274C300 282 294 288 288 291C296 293 304 292 311 292C310 286 309 280 306 274Z" fill="#0a0a0a" opacity="0"/>
           </g>
           <path id="beardLines" d="M236 263C238 300 252 338 296 351" fill="none" stroke="#0a0a0a" stroke-width="3.2" stroke-linecap="round" opacity="0"/>
+          <g id="xContour" opacity="0" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M292 150L270 172L256 198L242 222L234 246L237 262" transform="translate(-3 -1)" stroke="#f2f1ed" stroke-width="2"/>
+            <path d="M292 150L270 172L256 198L242 222L234 246L237 262" transform="translate(8 3)" stroke="#0a0a0a" stroke-width="1.2" stroke-dasharray="2 4"/>
+          </g>
+          <g id="xSteam" opacity="0" fill="none" stroke="#0a0a0a" stroke-width="1.6" stroke-linecap="round">
+            <path d="M352 352c-8-9 8-18 0-27s8-18 0-27"/>
+            <path d="M368 362c-8-9 8-18 0-27s8-18 0-27s8-18 0-27"/>
+            <path d="M384 350c-8-9 8-18 0-27s8-18 0-27"/>
+          </g>
 
           <g class="b-line" fill="none" stroke="#0a0a0a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path class="b-outline" d="M152 470C150 440 150 410 146 388C128 372 112 340 106 300C98 240 108 180 140 140C168 108 212 96 250 106C286 116 306 146 308 182C309 196 306 206 304 214C312 226 322 244 330 258C333 264 328 270 318 272L306 274C309 282 311 288 312 294C307 297 304 299 305 303C309 307 310 312 306 318C303 330 302 342 296 350C280 360 262 362 250 366C248 392 250 430 254 470"/>
@@ -283,6 +308,12 @@
             <text x="42" y="288" text-anchor="end" fill-opacity=".55">MOYEN</text>
             <text x="42" y="338" text-anchor="end" fill-opacity=".55">BAS</text>
             <text x="42" y="355" text-anchor="end" fill-opacity=".55">TAPER</text>
+          </g>
+
+          <g id="xTags" font-family="Manrope, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.8" fill="#0a0a0a" text-anchor="end">
+            <text id="xTag-contours" x="414" y="34" opacity="0">+ CONTOURS RASOIR</text>
+            <text id="xTag-towel" x="414" y="48" opacity="0">+ SERVIETTE CHAUDE</text>
+            <text id="xTag-color" x="414" y="62" opacity="0">+ COLORATION</text>
           </g>
 
           <g id="fadeLine" transform="translate(0 285)">
@@ -313,6 +344,11 @@
           <legend><span>04</span> Barbe</legend>
           <div class="chips" data-group="beard"></div>
           <p class="hint" data-hint="beard" aria-live="polite"></p>
+        </fieldset>
+        <fieldset>
+          <legend><span>05</span> Options en plus</legend>
+          <div class="chips" data-group="extras"></div>
+          <p class="hint" data-hint="extras" aria-live="polite"></p>
         </fieldset>
 
         <div class="ticket">

@@ -41,7 +41,10 @@ window.MS_CONFIG = {
     "degrade": "",
     "barbe": "",
     "coupe-barbe": "",
-    "enfant": ""
+    "enfant": "",
+    "contours": "",
+    "rasage": "",       // rasage serviette chaude
+    "coloration": ""    // coloration / décoloration
   },
 
   /* Mentions légales (obligatoires en Belgique pour un site professionnel).
