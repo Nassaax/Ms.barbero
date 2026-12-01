@@ -1,6 +1,6 @@
 # Nouveau site client — avec le skill motionsites-web-builder
 
-Utilise le skill **motionsites-web-builder** et suis tout son workflow (brief → exemples → médias → spec → build → captures et corrections → livraison).
+Utilise le skill **motionsites-web-builder** et suis tout son workflow (brief → exemples → **choix de direction avec moi** → médias → spec → build → captures et corrections → livraison).
 
 ## Brief client
 - Nom du commerce : [nom]
@@ -19,6 +19,23 @@ Utilise le skill **motionsites-web-builder** et suis tout son workflow (brief �
 - Nom de domaine : [acheté chez … / pas encore]
 - Objectif n°1 du site : [réservations / appels / montrer le style]
 - En plus : [ex. galerie, page tarifs, bouton « Réserver » toujours visible…]
+- Direction préférée (facultatif) : [si je sais déjà laquelle je veux, sinon propose-m'en]
+
+## Choix de direction (avant de construire)
+Ne choisis pas seul : propose-moi **3 directions visuelles**, puis **attends ma réponse** avant d'écrire le site.
+1. Ouvre `examples/INDEX.md` du skill et retiens les 3 exemples les plus proches du brief (métier, ambiance, cible).
+   Lis-les en entier. Les 3 directions doivent être **vraiment différentes** (ex. une vidéo plein écran,
+   une typographie géante éditoriale, un scroll cinématique), pas trois variantes du même hero.
+2. Pour chaque direction, donne :
+   - le nom de l'exemple MotionSites dont elle s'inspire ;
+   - l'**idée signature** adaptée à ce client (l'effet dont on se souviendra, tiré de son identité) ;
+   - l'ambiance en 3 mots, la palette (hex) et les 2 polices ;
+   - 2 ou 3 effets clés et la structure des sections ;
+   - le titre principal tel qu'il apparaîtrait.
+3. Construis pour chacune un **mini-hero** (premier écran seulement, avec les vraies photos et le logo du client),
+   fais une capture desktop et une mobile, et envoie-moi les 3 côte à côte.
+4. Termine par ta recommandation en une ligne et pourquoi. Je réponds avec un numéro, ou un mélange
+   (ex. « la 2 avec la typo de la 1 »), puis tu construis le site complet dans cette direction.
 
 ## Règles de contenu
 1. **Ne jamais inventer** d'adresse, de prix, d'horaires, d'avis, de chiffres ou de diplômes. Tout ce qui est inconnu va dans `assets/config.js`. Un champ vide ne s'affiche pas : jamais de « Lorem », de « [à compléter] » ni de faux avis à l'écran.
@@ -33,7 +50,7 @@ Utilise le skill **motionsites-web-builder** et suis tout son workflow (brief �
 - Génère une image `og.jpg` en 1200×630 pour les partages.
 
 ## Motion design
-- Trouve **une idée signature tirée de l'identité du client** (une forme du logo, un objet du lieu, un motif), et applique-la partout : intro, transitions, révélations d'images.
+- Dans la direction que j'ai choisie, applique **une idée signature tirée de l'identité du client** (une forme du logo, un objet du lieu, un motif), et applique-la partout : intro, transitions, révélations d'images.
 - Base : loader court (version raccourcie aux visites suivantes), entrée du hero chorégraphiée, révélations au scroll, au moins une section épinglée ou horizontale, bandeau défilant qui réagit au scroll, un bouton magnétique, du grain, un scroll fluide (Lenis).
 - Doit rester **sobre** : une seule technique lourde par page, rien qui clignote en boucle.
 - Obligatoire : `prefers-reduced-motion` respecté, contenu visible même si le JS plante (loader avec filet de sécurité), vraie version mobile (carrousel au doigt au lieu de l'épinglage).
@@ -44,6 +61,7 @@ Utilise le skill **motionsites-web-builder** et suis tout son workflow (brief �
 - SEO local : titre et description, Open Graph, favicon, `lang="fr-BE"`, données structurées schema.org adaptées au métier (HairSalon, Restaurant, BeautySalon…) générées depuis la config, avec ReserveAction vers le lien de réservation.
 - Mentions légales belges : modale alimentée par la config, affichée seulement si le nom officiel et le n° BCE sont remplis.
 - Bouton de réservation toujours accessible (flottant sur desktop, barre en bas sur mobile).
+- Ajoute un `.vercelignore` qui exclut les fichiers internes (`README.md`, `prompts/`…) : ils restent dans le dépôt mais ne sont pas publiés sur le site du client.
 
 ## Vérification
 - Captures Playwright en desktop 1440×900 et mobile 390×844, section par section, avec rapport : erreurs console, requêtes en échec, images cassées, débordement horizontal, polices chargées.
@@ -51,7 +69,7 @@ Utilise le skill **motionsites-web-builder** et suis tout son workflow (brief �
 - Note la page avec la grille du skill. Corrige les 3 points les plus faibles et refais les captures, jusqu'à une moyenne d'au moins 8 sans note sous 7.
 
 ## Livraison
-1. Commit et push sur la branche de travail.
+1. Commit et push sur la branche de travail, puis sur `main` (branche de production).
 2. README en français : comment ouvrir le site, checklist de `config.js`, points à valider avec le client, résumé du motion design.
-3. Déploie sur Vercel (projet connecté au dépôt GitHub, déploiement de production). Donne-moi l'URL et vérifie le réglage « Deployment Protection » pour que le lien soit public.
+3. Déploie sur Vercel (projet connecté au dépôt GitHub, branche de production `main`). Donne-moi l'URL et vérifie le réglage « Deployment Protection » pour que le lien soit public.
 4. Envoie-moi les captures finales desktop et mobile, plus un résumé en 3 lignes de l'idée signature.
