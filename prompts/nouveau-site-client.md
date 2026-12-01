@@ -61,6 +61,7 @@ Ne choisis pas seul : propose-moi **3 directions visuelles**, puis **attends ma 
 - SEO local : titre et description, Open Graph, favicon, `lang="fr-BE"`, données structurées schema.org adaptées au métier (HairSalon, Restaurant, BeautySalon…) générées depuis la config, avec ReserveAction vers le lien de réservation.
 - Mentions légales belges : modale alimentée par la config, affichée seulement si le nom officiel et le n° BCE sont remplis.
 - Bouton de réservation toujours accessible (flottant sur desktop, barre en bas sur mobile).
+- Ajoute un `.vercelignore` qui exclut les fichiers internes (`README.md`, `prompts/`…) : ils restent dans le dépôt mais ne sont pas publiés sur le site du client.
 
 ## Vérification
 - Captures Playwright en desktop 1440×900 et mobile 390×844, section par section, avec rapport : erreurs console, requêtes en échec, images cassées, débordement horizontal, polices chargées.
@@ -68,7 +69,7 @@ Ne choisis pas seul : propose-moi **3 directions visuelles**, puis **attends ma 
 - Note la page avec la grille du skill. Corrige les 3 points les plus faibles et refais les captures, jusqu'à une moyenne d'au moins 8 sans note sous 7.
 
 ## Livraison
-1. Commit et push sur la branche de travail.
+1. Commit et push sur la branche de travail, puis sur `main` (branche de production).
 2. README en français : comment ouvrir le site, checklist de `config.js`, points à valider avec le client, résumé du motion design.
-3. Déploie sur Vercel (projet connecté au dépôt GitHub, déploiement de production). Donne-moi l'URL et vérifie le réglage « Deployment Protection » pour que le lien soit public.
+3. Déploie sur Vercel (projet connecté au dépôt GitHub, branche de production `main`). Donne-moi l'URL et vérifie le réglage « Deployment Protection » pour que le lien soit public.
 4. Envoie-moi les captures finales desktop et mobile, plus un résumé en 3 lignes de l'idée signature.
