@@ -263,18 +263,30 @@
     update(false);
 
     // Copier la demande (presse-papiers, avec repli)
+    // EasyWeek ne permet pas de pré-remplir le commentaire par l'URL : on copie la demande,
+    // puis le client la colle dans le champ « Commentaire » de sa réservation.
     const status = $('.js-status');
-    $('.js-copy').addEventListener('click', async () => {
-      const text = `Ma demande pour MS Barbero : ${sentence()}`;
-      let ok = false;
-      try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+    const copyReq = async () => {
+      const text = `Demande de coupe : ${sentence()}`;
+      try { await navigator.clipboard.writeText(text); return true; } catch (e) {
         const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select();
+        let ok = false;
         try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
         ta.remove();
+        return ok;
       }
-      status.textContent = ok ? 'Demande copiée. Garde-la sous la main pour la montrer au barbier en arrivant.' : "La copie n'a pas marché : fais simplement une capture de la fiche.";
+    };
+    const say = (ok, okText) => {
+      status.textContent = ok ? okText : "La copie n'a pas marché : fais une capture de la fiche et montre-la en arrivant.";
       status.classList.toggle('ok', ok);
+    };
+    // « Réserver avec ma demande » : copie puis laisse le lien ouvrir EasyWeek (pas de preventDefault)
+    $('.js-book-req').addEventListener('click', () => {
+      copyReq().then((ok) => say(ok, 'Demande copiée. Dans EasyWeek, colle-la dans le champ « Commentaire » avant de confirmer ton créneau.'));
+    });
+    $('.js-copy').addEventListener('click', async () => {
+      say(await copyReq(), 'Demande copiée. Colle-la dans ta réservation ou montre-la au barbier en arrivant.');
     });
   })();
 

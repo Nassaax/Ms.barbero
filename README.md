@@ -54,6 +54,11 @@ et à montrer au barbier. Pas de malentendu, pas de mauvaise surprise.
   coloration. Ce sont les spécialités confirmées par le salon (29/11/2026). Elles figurent aussi dans la liste des
   prestations (06 à 08) ; leurs prix se règlent dans `config.js` (`contours`, `rasage`, `coloration`).
 - Le dernier choix est mémorisé dans le navigateur du visiteur.
+- **« Réserver avec ma demande »** copie la demande (« Demande de coupe : … ») puis ouvre EasyWeek. Le client la colle
+  dans le champ « Commentaire » de sa réservation, et le barbier la retrouve dans le détail du rendez-vous.
+  EasyWeek ne permet pas (à notre connaissance) de pré-remplir ce champ par l'URL.
+  **À vérifier côté salon :** le champ « Commentaire » doit être activé dans les attributs de réservation EasyWeek.
+  Si le support EasyWeek confirme un paramètre de pré-remplissage ou une API, on pourra automatiser complètement.
 - **À valider avec le client :** les termes utilisés (bas / moyen / haut / taper, à la peau / très court / court)
   et les explications. Il peut vouloir ajouter ses propres options (ex. dessins, contours au rasoir).
 - `prefers-reduced-motion` respecté : tout s'affiche sans animation. Si le JS échoue, le contenu reste visible.
