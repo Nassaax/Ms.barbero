@@ -20,6 +20,7 @@ Utilise le skill **motionsites-web-builder** et suis tout son workflow (brief �
 - Objectif n°1 du site : [réservations / appels / montrer le style]
 - En plus : [ex. galerie, page tarifs, bouton « Réserver » toujours visible…]
 - Direction préférée (facultatif) : [si je sais déjà laquelle je veux, sinon propose-m'en]
+- Guide interactif : [oui / non / idée précise, ex. « compose ta pose d'ongles »] (oui par défaut)
 
 ## Choix de direction (avant de construire)
 Ne choisis pas seul : propose-moi **3 directions visuelles**, puis **attends ma réponse** avant d'écrire le site.
@@ -31,7 +32,8 @@ Ne choisis pas seul : propose-moi **3 directions visuelles**, puis **attends ma 
    - l'**idée signature** adaptée à ce client (l'effet dont on se souviendra, tiré de son identité) ;
    - l'ambiance en 3 mots, la palette (hex) et les 2 polices ;
    - 2 ou 3 effets clés et la structure des sections ;
-   - le titre principal tel qu'il apparaîtrait.
+   - le titre principal tel qu'il apparaîtrait ;
+   - l'idée de **guide interactif** (voir plus bas) en une ligne : la peur qu'il lève, le schéma et les étapes.
 3. Construis pour chacune un **mini-hero** (premier écran seulement, avec les vraies photos et le logo du client),
    fais une capture desktop et une mobile, et envoie-moi les 3 côte à côte.
 4. Termine par ta recommandation en une ligne et pourquoi. Je réponds avec un numéro, ou un mélange
@@ -54,6 +56,40 @@ Ne choisis pas seul : propose-moi **3 directions visuelles**, puis **attends ma 
 - Base : loader court (version raccourcie aux visites suivantes), entrée du hero chorégraphiée, révélations au scroll, au moins une section épinglée ou horizontale, bandeau défilant qui réagit au scroll, un bouton magnétique, du grain, un scroll fluide (Lenis).
 - Doit rester **sobre** : une seule technique lourde par page, rien qui clignote en boucle.
 - Obligatoire : `prefers-reduced-motion` respecté, contenu visible même si le JS plante (loader avec filet de sécurité), vraie version mobile (carrousel au doigt au lieu de l'épinglage).
+
+## Guide interactif de confiance (sauf si le brief dit « non »)
+Une section où le visiteur **compose sa demande** en quelques choix, voit un schéma réagir en direct
+et repart avec une demande claire, prête à montrer ou à envoyer au professionnel
+(modèle : le guide de coupe « Dis-le comme un pro » de MS Barbero).
+- **Concept :** identifie la peur n°1 du client de ce métier (« il ne va pas comprendre ce que je veux »,
+  « on va m'arnaquer », « je ne sais pas décrire mon projet ») et conçois le guide pour la lever.
+  Idées : manucure → main (forme, longueur, finition, motif) ; garage → voiture de profil (zone, bruit, depuis quand) ;
+  tatoueur → silhouette (emplacement, taille, style) ; kiné → corps (zone, type de douleur, sans diagnostic) ;
+  restaurant / traiteur → table (personnes, occasion, régime, allergies déclarées).
+- **Structure :** en-tête (label + titre avec un point de vue + bénéfice « zéro malentendu, zéro surprise »).
+  À gauche (sticky sur desktop), une **fiche technique en SVG inline** au style de la marque
+  (grille fine, règle graduée, annotations en capitales, coins « Fiche … / Nom — … ») dont chaque choix modifie
+  visiblement le dessin, sans qu'aucune étiquette ne chevauche le dessin. À droite, 3 à 5 étapes numérotées
+  (`fieldset` + `legend`, vrais boutons radio ou cases à cocher en pastilles ≥ 44 px), chacune avec une explication
+  courte qui change selon l'option. Les spécialités confirmées par le client vont dans une étape « Options en plus »
+  à choix multiples.
+- **Ticket « Ta demande » :** carte sombre façon ticket (pointillés + encoches) avec la phrase générée.
+  Bouton principal « Réserver avec ma demande » : copie la demande puis ouvre la réservation, avec un message
+  indiquant où la coller (ex. champ « Commentaire »). Si le lien de réservation accepte un pré-remplissage ou
+  si un numéro WhatsApp existe dans la config, pré-remplis directement. Bouton secondaire « Copier seulement ».
+- **Règles :** le guide aide à **décrire une demande**, jamais à donner un prix, un devis ou un diagnostic.
+  Options et textes regroupés dans un seul objet JS (`OPTS`), facile à modifier. La phrase doit se lire
+  naturellement pour toutes les combinaisons (teste-les). Tout ce qui n'est pas validé par le client va dans
+  le README « à valider ».
+- **Motion :** valeurs animées dans un objet d'état, interpolées avec GSAP (`expo.out`, ~0,9 s), écrites dans les
+  attributs SVG par une fonction `render()`, et état final direct sans GSAP ou en `prefers-reduced-motion`.
+  À l'entrée, le contour se dessine au trait, puis les étapes montent en cascade.
+- **Détails :** choix mémorisé en `localStorage` (try/catch), `<title>`/`<desc>` du SVG mis à jour,
+  `aria-live` sur les explications et la confirmation, lien « Ta [demande] » dans la navigation,
+  bouton flottant « Réserver » masqué quand le ticket est à l'écran. Mobile : schéma au-dessus, choix en dessous,
+  boutons du ticket en pleine largeur.
+- **Test :** capture de l'état par défaut et d'une combinaison extrême (desktop + mobile), clic sur chaque groupe,
+  vérification du presse-papiers et de l'ouverture du lien de réservation.
 
 ## Technique
 - Site statique sans build : `index.html` + `assets/css` + `assets/js` + `assets/config.js` + `assets/img`.
